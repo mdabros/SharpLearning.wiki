@@ -1,12 +1,12 @@
-# Getting started
+## Installing Visual Studio 2015
 SharpLearning requires visual studio to build and run.
-You can download Visual Studio 2015 Community Edition from [here](https://www.microsoft.com/en-us/download/details.aspx?id=48146):
+You can download and install Visual Studio 2015 Community Edition from [here](https://www.microsoft.com/en-us/download/details.aspx?id=48146):
 
 ## Running the examples from SharpLearning.Examples
-The quickest way of getting started with SharpLearning is to clone the examples repository: [SharpLearning.Examples](https://github.com/mdabros/SharpLearning.Examples)
+The quickest way of getting started with SharpLearning is to clone the examples repository: [SharpLearning.Examples](https://github.com/mdabros/SharpLearning.Examples).
 This repository contains data and examples that shows how to use SharpLearning.
 
-After cloning the repository open the solution file in visual studio. Browse to one of the examples using the solution explorer, place the cursor within the specific example to run (TestMethod) and press (Ctrl+R, Ctrl+T) to run the example:
+After cloning the repository open the solution file in visual studio. Browse to one of the examples using the solution explorer, place the cursor within the specific example to run and press (Ctrl+R, Ctrl+T) to run the example:
 ![](https://github.com/mdabros/SharpLearning/blob/master/wiki/images/SharpLearning.Examples.1.png)
 
 ## Including SharpLearning in a project
