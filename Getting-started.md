@@ -6,12 +6,15 @@ You can download Visual Studio 2015 Community Edition from [here](https://www.mi
 The quickest way of getting started with SharpLearning is to clone the examples repository: [SharpLearning.Examples](https://github.com/mdabros/SharpLearning.Examples)
 This repository contains data and examples that shows how to use SharpLearning.
 
-After cloning the repository open the solution file in visual studio. Browse to one of the examples using the solution explorer, place the cursor within the specific example to run (below this is Classification_Convolutional_Neural_Net()) and press (Ctrl+R, Ctrl+T) to run the example:
+After cloning the repository open the solution file in visual studio. Browse to one of the examples using the solution explorer, place the cursor within the specific example to run (TestMethod) and press (Ctrl+R, Ctrl+T) to run the example:
 ![](https://github.com/mdabros/SharpLearning/blob/master/wiki/images/SharpLearning.Examples.1.png)
 
+## Including SharpLearning in a project
+The recommended and easiest way of including SharpLaerning in a project is to use [NuGet](https://nuget.org/profiles/mdabros/).
 
+Search for "SharpLearning" in the nuget package manager from visual studio, then chose to install the packages you want to use. There are separate packages for each of the learner/model types, so it is possible to include only SharpLearning.RandomForest if this is the only learner of interest. There is an overview and description of the individual packages in the [readme](https://github.com/mdabros/SharpLearning/blob/master/README.md)
 
-
+![](https://github.com/mdabros/SharpLearning/blob/master/wiki/images/sharplearning_nuget.PNG)
 
 
 
