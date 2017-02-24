@@ -12,7 +12,7 @@ After cloning the repository open the solution file in visual studio. Browse to 
 ## Including SharpLearning in a project
 The recommended and easiest way of including SharpLearning in a project is to use [NuGet](https://nuget.org/profiles/mdabros/).
 
-Search for "SharpLearning" in the nuget package manager from visual studio, then chose to install the packages you want to use. There are separate packages for each of the learner/model types, so it is possible to include only SharpLearning.RandomForest if this is the only learner of interest. There is an overview and description of the individual packages in the [readme](https://github.com/mdabros/SharpLearning/blob/master/README.md)
+Search for "SharpLearning" in the nuget package manager from visual studio, then choose the packages you want to install. There are separate packages for each of the learner/model types, so it is possible to include only SharpLearning.RandomForest if this is the only learner of interest. There is an overview and description of the individual packages in the [readme](https://github.com/mdabros/SharpLearning/blob/master/README.md)
 
 ![](https://github.com/mdabros/SharpLearning/blob/master/wiki/images/sharplearning_nuget.PNG)
 
