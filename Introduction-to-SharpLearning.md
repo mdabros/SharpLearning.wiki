@@ -9,6 +9,7 @@ The guide will cover the following topics:
  * Learning a simple model.
  * Improving the simple model by tuning hyperparameters.
  * Improving the model by using more advanced machine learning a algorithms.
+ * Using variable importance to gain insights about the model and data. 
 
 Notation
  * *Learner* - Machine learning algorithm.
@@ -46,7 +47,7 @@ In SharpLearning, splitting data into training/test is done using the TrainingTe
 
  * *NoShuffleTrainingTestIndexSplitter* - Keeps the data in the original order before splitting. 
  * *RandomTrainingTestIndexSplitter* - Randomly shuffles the data before splitting. Usually used for regression.
- * *StratifiedTrainingTestIndexSplitter* - Ensures that the distribution of unique target values are similar between training and test set. Usually used for classificatin.
+ * *StratifiedTrainingTestIndexSplitter* - Ensures that the distribution of unique target values are similar between training and test set. Usually used for classification.
 
 Since we want to learn a regression model from the wine quality data set, we will be using the RandomTrainingTestIndexSplitter. Here we specify that we are going to use 70% of the data for the training set, which leaves 30% of the data for the test set.
 
@@ -237,5 +238,66 @@ From 0.4030 to 0.3995:
 |-----------------|---------------------|------------------|
 | RegressionRandomForestLearner(Optimizer) | 0.0511 | 0.3995 |
 
-
 ## Tuning the hyperparameters of a GradientBoostLearner
+Another algorithm related to RandomForest is GradientBoost. Usually, tuning the hyperparamteres of a GradientBoost model will reduce the error further than doing the same for a RandomForest model.
+
+Since we are trying to minimize mean square error metric, we are going to use the RegressionSquareLossGradientBoostLearner. The optimizer bounds for the learner will be:
+
+```c#
+var parameters = new double[][]
+{
+   new double[] { 80, 300 }, // iterations (trees) (min: 80, max: 300)
+   new double[] { 0.02, 0.2 }, // learning rate (min: 0.02, max: 0.2)
+   new double[] { 8, 15 }, // maximumTreeDepth (min: 8, max: 15)
+   new double[] { 0.5, 0.9 }, // subSampleRatio (min: 0.5, max: 0.9)
+   new double[] { 1, numberOfFeatures }, // featuresPrSplit (min: 1, max: numberOfFeatures)
+}; 
+```
+
+Running the optimizer finds the following hyperparameter set:
+
+ * **Trees**: 198
+ * **learningRate**: 0.028
+ * **maximumTreeDepth**: 12
+ * **subSampleRatio**: 0.559
+ * **featuresPrSplit**: 10 
+
+Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is able to reduce the test error further, from 0.3995 to 0.3905:
+
+| **Algorithm** | **Train Error** | **Test Error** |
+|-----------------|---------------------|------------------|
+| RegressionRandomForestLearner(Optimizer) | 0.0174 | 0.3905 |
+
+## Variable Importance
+RandomForest and GradientBoost both produce complex models consisting of many decision trees. However, it is still possible to get insights from the models using variable importance. Variable importance describe the relative importance of the individual features used in the model. This provides information about which features, from the data set, are most important according to the model.
+
+In SharpLearning, most models are able to provide variable importances:
+
+```c#
+// the variable importance requires the featureNameToIndex
+// from the data set. This mapping describes the relation
+// from column name to index in the feature matrix.
+var featureNameToIndex = parser.EnumerateRows(c => c != targetName)
+    .First().ColumnNameToIndex;
+
+// Get the variable importance from the model.
+var importances = model.GetVariableImportance(featureNameToIndex);
+```
+
+Below, the variable importances from the last GradientBoost model can be seen:
+
+|**FeatureName** | **Importance** |
+|-----------------|---------------------|
+|volatile acidity|100.00|
+|free sulfur dioxide|72.19|
+|alcohol|59.03|
+|residual sugar|9.81|
+|citric acid|7.52|
+|density|5.39|
+|fixed acidity|5.04|
+|chlorides|4.77|
+|total sulfur dioxide|4.39|
+|pH|2.71|
+|sulphates|1.94|
+
+According to the model, "volatile acidity", "free sulfur dioxide" and "alcohol" are the most important features.
