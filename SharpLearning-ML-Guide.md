@@ -208,7 +208,7 @@ var learner = new RegressionDecisionTreeLearner(maximumTreeDepth: (int)best[0],
 var model = learner.Learn(trainSet.Observations, trainSet.Targets);
 ```
 
-The new set of hyperparameters further reduces the error on the test set:
+The new set of hyperparameters further reduces the error on the test set, from 0.6914 to 0.5804:
 
 | **Algorithm** | **Train Error** | **Test Error** |
 |-----------------|---------------------|------------------|
@@ -216,4 +216,61 @@ The new set of hyperparameters further reduces the error on the test set:
 
 Now that we have tuned the hyperparameters of the RegressionDecisionTreeLearner, we are starting to approach the limits of this machine learning algorithm.
 
+## Learning a RegressionRandomForestModel
+Next, we are going to move to a more advanced machine learning algorithm, the RandomForest. A RandomForest combines many decision trees into a single ensemble model and uses the variation among the trees to make accurate predictions.  RandomForest is a very popular machine learning algorithm which, among many other applications, has been used in the [microsoft kinect](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BodyPartRecognition.pdf). One of the reasons for its popularity is, that it usually performs very well with its default hyperparameters and seldom requires further tuning. This makes the algorithm easy to use over a wide variety of different problem domains without much expert knowledge.
 
+Lets see if we can improve our wine quality model further by switching to a RegressionRandomForestLearner with default parameters:
+
+```c#
+// create learner with default parameters
+var learner = new RegressionRandomForestLearner();
+            
+// learn model with found parameters
+var model = learner.Learn(trainSet.Observations, trainSet.Targets);
+
+// predict the training and test set.
+var trainPredictions = model.Predict(trainSet.Observations);
+var testPredictions = model.Predict(testSet.Observations);
+
+// measure the error on training and test set.
+var trainError = metric.Error(trainSet.Targets, trainPredictions);
+var testError = metric.Error(testSet.Targets, testPredictions);
+```
+
+Again, we measure the error on the training and test set, and the test error is reduced further, from 0.5804 to 0.4030.
+:
+
+| **Algorithm** | **Train Error** | **Test Error** |
+|-----------------|---------------------|------------------|
+| RegressionRandomForestLearner(default) | 0.0518 | 0.4030 |
+
+Compared with the RegressionDecisionTreeLearner combined with the RandomSearchOptimizer, using a RegressionRandomForestLearner with default parameters is both simpler and provides better results. However, the resulting model is larger and more complex.
+
+Usually, a RegressionRandomForestLearner performs well with its default hyperparameters. But to see if we can improve further, we will try to optimize the hyperparamters using the RandomSearchOptimizer as we did with the simple model.
+
+Since we are now tuning the paramters of a RegressionRandomForestLearner, we need to define a new set of bounds for the optimizer. Here we are going to tune the number of trees, the number of features pr. split in the trees, and the maximum depth of the trees:
+
+```c#
+var parameters = new double[][]
+{
+   new double[] { 100, 300 }, // trees (min: 100, max: 300)
+   new double[] { 1, numberOfFeatures }, // featuresPrSplit (min: 1, max: numberOfFeatures)
+   new double[] { 8, 100 }, // maximumTreeDepth (min: 8, max: 100)
+};
+```
+
+Running the optimizer finds the following hyperparameter set:
+
+ * **Trees**: 242
+ * **featuresPrSplit**: 2 
+ * **maximumTreeDepth**: 91
+
+Measurering the error on the test set, only shows a very little improvement over the default paramters, 
+From 0.4030 to 0.3995:
+
+| **Algorithm** | **Train Error** | **Test Error** |
+|-----------------|---------------------|------------------|
+| RegressionRandomForestLearner(Optimizer) | 0.0511 | 0.3995 |
+
+
+## Tuning the hyperparameters of a RegressionGradientBoostLearner
