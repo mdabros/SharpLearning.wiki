@@ -16,58 +16,32 @@ Notation
  * *Hyperparameters* - The parameters used to regulate the complexity of a machine learning model.
  * *Target(s)* - The value(s) we are trying to model, also known as the dependent variable. In some libraries this is called (y).
  * *Observation(s)* - Feature matrix, also known as the independent variables, contains all the information we have to describe the targets. In some libraries this is called (x).
+ * *Overfitting* - The model is too complex, this is also known as high variance.
+ * *underfitting* - The model is too simpel, this is also known as high bias. 
 
 ## Importing/reading data from csv.
-In SharpLearning, csv data can be read using the CsvParser located in the namespace SharpLearning.InputOutput.Csv. The parser takes as input a Func<TextReader>, which is a function returning a TextReader. The TextReader can be a StreamReader if we are reading from the filesystem, or a StringReader if we are reading from a string ressource. Below, the CsvParser is created using a StreamReader to read from the filesystem.
+In SharpLearning, csv data can be read using the CsvParser located in the namespace SharpLearning.InputOutput.Csv. Below, the CsvParser is created using a StreamReader to read from the filesystem.
 
 ```c#
-var parser = new CsvParser(() => new StreamReader("winequality-white.csv"));
-```
+// Setup the CsvParser
+var parser = new CsvParser(() => new StreamReader("winequality-white.csv", separator: ';'));
 
-the columns in the wine quality data set is separated by a ';', which is also the default separator in the CsvParser. However, this is easily changed if necesarry:
-
-```c#
-var parser = new CsvParser(() => new StreamReader("winequality-white.csv"), separator: ',');
-```
-
-After creating the CsvParser, reading the data is done using the EnumerateRows method. The method takes as input the header values of the columns we wish to read. For instance if we want to read the *quality* column from the dataset: 
-
-```c#
-var targets = parser.EnumerateRows("quality").ToF64Vector();
-```
-
-The EnumerateRows method can also take expressions as input. For instance if we want to read all columns except the *quality* column. This would correspond to all the variables we have availible for learning a model that can predict *quality*.
-
-```c#
-var observations = parser.EnumerateRows(c => c != "quality").ToF64Matrix();
-```
-
-Alternative, we would have to write all the column names by hand:
-
-```c#
-var observations = parser.EnumerateRows("fixed acidity","volatile acidity","citric acid",...).ToF64Matrix();
-```
-
-The methods ToF64Vector and ToF64Matrix, converts from CsvRows, which is the row representation the CsvParser uses, to double floating point format. ToF64Vector returns a double[] and ToF64Matrix returns a F64Matrix. There are corresponding methods to convert to string[] and StringMatrix in case further transforms has to be done before converting to double format.
-
-Below, the full example of reading the wine quality data set can be seen:
-
-```c#
-var parser = new CsvParser(() => new StreamReader("winequality-white.csv"));
+// the column name in the wine quality data set we want to model.
 var targetName = "quality";
 
-// read feature matrix
+// read the "quality" column, this is the targets for our learner. 
+var targets = parser.EnumerateRows(targetName)
+    .ToF64Vector();
+
+// read the feature matrix, all columns except "quality",
+// this is the observations for our learner.
 var observations = parser.EnumerateRows(c => c != targetName)
     .ToF64Matrix();
 
-// read regression targets
-var targets = parser.EnumerateRows(targetName)
-    .ToF64Vector();
 ```
+The methods ToF64Vector and ToF64Matrix, converts from CsvRows to double format. ToF64Vector returns a double[] and ToF64Matrix returns a F64Matrix. There are corresponding methods to convert to string[] and StringMatrix in case further transforms has to be done before converting to double format.
 
 ## Splitting data into training/test set.
-When creating a machine learning model, it is important to know how well it generalizes to new data. Good generalization is what we are trying to achieve when creating a machine learning model. If tuned incorrectly, most machine learning algorithms are complex enough to overfit the training data, which results in poor generalization. The opposite situation, where a machine learning algorithm is too simple and underfits the data, can also happen. These two situations are usually referred to as the bias-variance tradeoff, where high bias corresponds to underfitting and high variance corresponds to overfitting.
-
 In SharpLearning, splitting data into training/test is done using the TrainingTestIndexSplitters. There are various versions of these, corresponding to how the data should be distributed between the training and test set:
 
  * *NoShuffleTrainingTestIndexSplitter* - Keeps the data in the original order before splitting. 
@@ -85,8 +59,8 @@ var trainSet = trainingTestSplit.TrainingSet;
 var testSet = trainingTestSplit.TestSet;
 ```
 
-## Learning a simple model (RegressionDecisionTreeModel).
-Now that we have read the data and have a training and test set available, we can start by applying a simple machine learning algorithm and measure how well it performs on the test set. 
+## Learning a simple model (DecisionTreeModel).
+Now that we have read the data and have a training and test set available, we can start by applying a simple machine learning algorithm and measure how well it performs on the test set. The test set error is our estimate of how well the model generalizes to new data, so our goal is to get this error as low as possible.
 
 Before we can evaluate the model, we have to decide how we want to measure the performance of the model. In SharpLearning, there are several different metrics available in the SharpLearning.Metrics project. A standard metric for evaluating a regression model is the [mean square error](https://en.wikipedia.org/wiki/Mean_squared_error). Since we are creating a regression model, this is the metric we are going to use.
 
@@ -109,7 +83,7 @@ var trainError = metric.Error(trainSet.Targets, trainPredictions);
 var testError = metric.Error(testSet.Targets, testPredictions);
 ```
 
-We measure the error (mse) on both the training and test set:
+We measure the error on both the training and test set:
 
 | **Algorithm** | **Train Error** | **Test Error** |
 |-----------------|---------------------|------------------|
@@ -135,12 +109,12 @@ This made the training error higher, but reduced the test error from 0.8415 to 0
 
 We could continue to manually tweak the maximum tree depth and see if we could get an even lower test error but a better alternative is to let an optimizer do the work for us.
 
-## Tuning the hyperparameters of a RegressionDecisionTreeLearner
+## Tuning the hyperparameters of a DecisionTreeLearner
 Manually tuning the hyperparameters of a machine learning algorithm can be a very time consuming task, especially when the number of hyperparameters starts to get large. Therefore it is preferable to use an optimizer and let the computer do the work.
 
 In SharpLearning, there are several different optimizers in the SharpLearning.Optimizer project. For this problem we are going to the the RandomSearchOptimizer.
 
-For evalauting each set of hyperparameters, using the optimizer, we are going to further split the training data into a training/validation set and leave our current test set out of the optimization. If we optimize directly on the error of our test, which we also use for measuring the final performance, we risk getting a positive bias on our final error estimate:
+For evalauting each set of hyperparameters, using the optimizer, we are going to further split the training data into a training/validation set and leave our current test set out of the optimization. If we optimize directly on the error of our test set, we risk getting a positive bias on our final error estimate:
 
 ```c#
 // Further split the training data to have a validation set to measure
@@ -160,7 +134,7 @@ var parameters = new double[][]
 };
 ```
 
-The optimizer also needs an objective function, where we learn a candidate RegressionDecisionTreeModel using the current set of hyperparameters, and evaluates the performance using the validation set. Again, we are using the mean square error as metric. The objectibe function takes as input a double[] containing the candidate set of hyperparameters, and returns an OptimizerResult containing the validation error and the corresponding hyperparameters:
+The optimizer also needs an objective function, where we learn a candidate RegressionDecisionTreeModel using the current set of hyperparameters, and evaluates the performance using the validation set. Again, we are using the mean square error as metric. The objective function takes as input a double[] containing the candidate set of hyperparameters, and returns an OptimizerResult containing the validation error and the corresponding set of hyperparameters:
 
 ```c#
  // Define optimizer objective (function to minimize)
@@ -216,29 +190,20 @@ The new set of hyperparameters further reduces the error on the test set, from 0
 
 Now that we have tuned the hyperparameters of the RegressionDecisionTreeLearner, we are starting to approach the limits of this machine learning algorithm.
 
-## Learning a RegressionRandomForestModel
-Next, we are going to move to a more advanced machine learning algorithm, the RandomForest. A RandomForest combines many decision trees into a single ensemble model and uses the variation among the trees to make accurate predictions.  RandomForest is a very popular machine learning algorithm which, among many other applications, has been used in the [microsoft kinect](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/BodyPartRecognition.pdf). One of the reasons for its popularity is, that it usually performs very well with its default hyperparameters and seldom requires further tuning. This makes the algorithm easy to use over a wide variety of different problem domains without much expert knowledge.
+## Learning a RandomForestModel
+Next, we are going to try a more sophisticated machine learning algorithm. The RandomForest learner is a good starting point since it  usually performs very well with its default hyperparameters and seldom requires further tuning. This makes the algorithm easy to use over a wide variety of different problem domains without much expert knowledge.
 
 Lets see if we can improve our wine quality model further by switching to a RegressionRandomForestLearner with default parameters:
 
 ```c#
-// create learner with default parameters
+// create the random forest learner with default parameters
 var learner = new RegressionRandomForestLearner();
             
-// learn model with found parameters
+// learn model
 var model = learner.Learn(trainSet.Observations, trainSet.Targets);
-
-// predict the training and test set.
-var trainPredictions = model.Predict(trainSet.Observations);
-var testPredictions = model.Predict(testSet.Observations);
-
-// measure the error on training and test set.
-var trainError = metric.Error(trainSet.Targets, trainPredictions);
-var testError = metric.Error(testSet.Targets, testPredictions);
 ```
 
-Again, we measure the error on the training and test set, and the test error is reduced further, from 0.5804 to 0.4030.
-:
+Using the RegressionRandomForestLearner, the test error is reduced further, from 0.5804 to 0.4030:
 
 | **Algorithm** | **Train Error** | **Test Error** |
 |-----------------|---------------------|------------------|
@@ -246,7 +211,7 @@ Again, we measure the error on the training and test set, and the test error is 
 
 Compared with the RegressionDecisionTreeLearner combined with the RandomSearchOptimizer, using a RegressionRandomForestLearner with default parameters is both simpler and provides better results. However, the resulting model is larger and more complex.
 
-Usually, a RegressionRandomForestLearner performs well with its default hyperparameters. But to see if we can improve further, we will try to optimize the hyperparamters using the RandomSearchOptimizer as we did with the simple model.
+Usually, a RegressionRandomForestLearner performs well with its default hyperparameters. But to see if we can improve further, we will try to optimize the hyperparamters using the RandomSearchOptimizer as we did with the DecisionTreeLearner.
 
 Since we are now tuning the paramters of a RegressionRandomForestLearner, we need to define a new set of bounds for the optimizer. Here we are going to tune the number of trees, the number of features pr. split in the trees, and the maximum depth of the trees:
 
@@ -273,4 +238,4 @@ From 0.4030 to 0.3995:
 | RegressionRandomForestLearner(Optimizer) | 0.0511 | 0.3995 |
 
 
-## Tuning the hyperparameters of a RegressionGradientBoostLearner
+## Tuning the hyperparameters of a GradientBoostLearner
