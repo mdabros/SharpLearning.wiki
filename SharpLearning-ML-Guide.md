@@ -129,10 +129,87 @@ We meaure the error again with the new hyperparameters:
 
 | **Algorithm** | **Train Error** | **Test Error** |
 |-----------------|---------------------|------------------|
-| RegressionDecisionTreeLearner(default) | 0.2681 | 0.6914 |
+| RegressionDecisionTreeLearner(manually tuned) | 0.2681 | 0.6914 |
 
 This made the training error higher, but reduced the test error from 0.8415 to 0.6914. Since our objective is to create a model that generalizes well to new data, this is a step in the right direction.
 
 We could continue to manually tweak the maximum tree depth and see if we could get an even lower test error but a better alternative is to let an optimizer do the work for us.
+
+## Tuning the hyperparameters of a RegressionDecisionTreeLearner
+Manually tuning the hyperparameters of a machine learning algorithm can be a very time consuming task, especially when the number of hyperparameters starts to get large. Therefore it is preferable to use an optimizer and let the computer do the work.
+
+In SharpLearning, there are several different optimizers in the SharpLearning.Optimizer project. For this problem we are going to the the RandomSearchOptimizer.
+
+For evalauting each set of hyperparameters, using the optimizer, we are going to further split the training data into a training/validation set and leave our current test set out of the optimization. If we optimize directly on the error of our test, which we also use for measuring the final performance, we risk getting a positive bias on our final error estimate:
+
+```c#
+// Further split the training data to have a validation set to measure
+// how well the model generalizes to unseen data during the optimization.
+var validationSplit = new RandomTrainingTestIndexSplitter<double>(trainingPercentage: 0.7, seed: 24)
+    .SplitSet(trainSet.Observations, trainSet.Targets);
+```
+
+The optimizer needs to know the bounds of the hyperparameters we are going to tune. In this case we are going to tune the maximum tree depth and the minimium split size for the RegressionDecisionTreeLearner:
+
+```c#
+// Parameter ranges for the optimizer 
+var parameters = new double[][]
+{
+   new double[] { 1, 100 }, // maximumTreeDepth (min: 1, max: 100)
+   new double[] { 1, 16 }, // minimumSplitSize (min: 1, max: 16)
+};
+```
+
+The optimizer also needs an objective function, where we learn a candidate RegressionDecisionTreeModel using the current set of hyperparameters, and evaluates the performance using the validation set. Again, we are using the mean square error as metric. The objectibe function takes as input a double[] containing the candidate set of hyperparameters, and returns an OptimizerResult containing the validation error and the corresponding hyperparameters:
+
+```c#
+ // Define optimizer objective (function to minimize)
+ Func<double[], OptimizerResult> minimize = p =>
+ {
+   // create the candidate learner using the current optimization parameters.
+   var candidateLearner = new RegressionDecisionTreeLearner(maximumTreeDepth: (int)p[0], 
+       minimumSplitSize: (int)p[1]);
+
+   // learn the model on the validation training set.
+   var candidateModel = candidateLearner.Learn(validationSplit.TrainingSet.Observations,
+       validationSplit.TrainingSet.Targets);
+
+   // measure the error on the validation test set.
+   var validationPredictions = candidateModel.Predict(validationSplit.TestSet.Observations);
+   var candidateError = metric.Error(validationSplit.TestSet.Targets, validationPredictions);
+
+   return new OptimizerResult(p, candidateError);
+};
+```
+
+When the objective function is defined, we can create and run the optimizer to find the best set of parameters. We are going to let the RandomSearhOptimizer run for 30 iterations and try out 30 sets of hyperparameters. The hyperparameters are sampled randomly within the bounds we defined earlier: 
+
+```c#
+// create optimizer
+var optimizer = new RandomSearchOptimizer(parameters, iterations: 30, runParallel: true);
+
+// find best hyperparameters
+var result = optimizer.OptimizeBest(minimize);
+var best = result.ParameterSet;
+```
+
+After the optimizer has found the best set of hyperparameters, measured on the validation set, we can create a learner using these parameters and learn a new RegressionDecisionTreeModel on the the full training set:
+
+```c#
+// create learner with found hyperparameters
+var learner = new RegressionDecisionTreeLearner(maximumTreeDepth: (int)best[0], 
+                minimumSplitSize: (int)best[1]);
+
+// learn model with found hyperparameters
+var model = learner.Learn(trainSet.Observations, trainSet.Targets);
+```
+
+The new set of hyperparameters further reduces the error on the test set:
+
+| **Algorithm** | **Train Error** | **Test Error** |
+|-----------------|---------------------|------------------|
+| RegressionDecisionTreeLearner(optimizer) | 0.4544 | 0.5804 |
+
+Now that we have tuned the hyperparameters of the RegressionDecisionTreeLearner, we are starting to approach the limits of this machine learning algorithm. Time to move on to something more advanced.
 
 
