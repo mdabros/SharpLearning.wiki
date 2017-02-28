@@ -85,7 +85,7 @@ var trainSet = trainingTestSplit.TrainingSet;
 var testSet = trainingTestSplit.TestSet;
 ```
 
-## Learning a simple model.
+## Learning a simple model (RegressionDecisionTreeModel).
 Now that we have read the data and have a training and test set available, we can start by applying a simple machine learning algorithm and measure how well it performs on the test set. 
 
 Before we can evaluate the model, we have to decide how we want to measure the performance of the model. In SharpLearning, there are several different metrics available in the SharpLearning.Metrics project. A standard metric for evaluating a regression model is the [mean square error](https://en.wikipedia.org/wiki/Mean_squared_error). Since we are creating a regression model, this is the metric we are going to use.
@@ -131,7 +131,7 @@ We meaure the error again with the new hyperparameters:
 |-----------------|---------------------|------------------|
 | RegressionDecisionTreeLearner(manually tuned) | 0.2681 | 0.6914 |
 
-This made the training error higher, but reduced the test error from 0.8415 to 0.6914. Since our objective is to create a model that generalizes well to new data, this is a step in the right direction.
+This made the training error higher, but reduced the test error from 0.8415 to 0.6914. Since our goal is to create a model that generalizes well to new data, this is a step in the right direction.
 
 We could continue to manually tweak the maximum tree depth and see if we could get an even lower test error but a better alternative is to let an optimizer do the work for us.
 
@@ -193,6 +193,10 @@ var result = optimizer.OptimizeBest(minimize);
 var best = result.ParameterSet;
 ```
 
+The optimizer finds the best set of hyperparamters to be:
+ * **MaximumTreeDepth**: 6
+ * **MinimumSplitSize**: 7
+
 After the optimizer has found the best set of hyperparameters, measured on the validation set, we can create a learner using these parameters and learn a new RegressionDecisionTreeModel on the the full training set:
 
 ```c#
@@ -210,6 +214,6 @@ The new set of hyperparameters further reduces the error on the test set:
 |-----------------|---------------------|------------------|
 | RegressionDecisionTreeLearner(optimizer) | 0.4544 | 0.5804 |
 
-Now that we have tuned the hyperparameters of the RegressionDecisionTreeLearner, we are starting to approach the limits of this machine learning algorithm. Time to move on to something more advanced.
+Now that we have tuned the hyperparameters of the RegressionDecisionTreeLearner, we are starting to approach the limits of this machine learning algorithm.
 
 
