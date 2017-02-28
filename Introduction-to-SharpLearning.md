@@ -16,7 +16,7 @@ Notation
  * *Model* - Machine learning model.
  * *Hyperparameters* - The parameters used to regulate the complexity of a machine learning model.
  * *Overfitting* - The model is too complex, this is also known as high variance.
- * *underfitting* - The model is too simple, this is also known as high bias. 
+ * *Underfitting* - The model is too simple, this is also known as high bias. 
  * *Target(s)* - The value(s) we are trying to model, also known as the dependent variable. In some libraries this is called (y).
  * *Observation(s)* - Feature matrix, also known as the independent variables, contains all the information we have to describe the targets. In some libraries this is called (x).
 
