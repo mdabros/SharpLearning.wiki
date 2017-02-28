@@ -63,3 +63,23 @@ var observations = parser.EnumerateRows(c => c != targetName)
 var targets = parser.EnumerateRows(targetName)
     .ToF64Vector();
 ```
+
+## Splitting data into training/test set.
+When creating a machine learning model, it is important to know how well it generalizes to new data. Good generalization is what we are trying to achieve when creating a machine learning model. If tuned incorrectly, most machine learning algorithms are complex enough to overfit the training data, which results in poor generalization. The opposite situation, where a machine learning algorithm is too simple and underfits the data, can also happen. These two situations are usually referred to as the bias-variance tradeoff, where high bias corresponds to underfitting and high variance corresponds to overfitting.
+
+In SharpLearning, splitting data into training/test is done using the TrainingTestIndexSplitters. There are various versions of these, corresponding to how the data should be distributed between the training and test set:
+
+ * *NoShuffleTrainingTestIndexSplitter* - Keeps the data in the original order before splitting. 
+ * *RandomTrainingTestIndexSplitter* - Randomly shuffles the data before splitting. Usually used for regression.
+ * *StratifiedTrainingTestIndexSplitter* - Ensures that the distribution of unique target values are similar between training and test set. Usually used for classificatin.
+
+Since we want to learn a regression model from the wine quality data set, we will be using the RandomTrainingTestIndexSplitter:
+
+```c#
+// 30 % of the data is used for the test set. 
+var splitter = new RandomTrainingTestIndexSplitter<double>(trainingPercentage: 0.7, seed: 24);
+
+var trainingTestSplit = splitter.SplitSet(observations, targets);
+var trainSet = trainingTestSplit.TrainingSet;
+var testSet = trainingTestSplit.TestSet;
+```
