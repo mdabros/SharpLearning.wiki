@@ -8,11 +8,12 @@ The guide will cover the following topics:
  * Splitting data into training/test for evaluating models.
  * Learning a simple model.
  * Improving the simple model by tuning hyperparameters.
- * Improving the model by using a more advanced machine learning a algorithms.
+ * Improving the model by using more advanced machine learning a algorithms.
 
 Notation
  * *Learner* - Machine learning algorithm.
  * *Model* - Machine learning model.
+ * *Hyperparameters* - The parameters used to regulate the complexity of a machine learning model.
  * *Target(s)* - The value(s) we are trying to model, also known as the dependent variable. In some libraries this is called (y).
  * *Observation(s)* - Feature matrix, also known as the independent variables, contains all the information we have to describe the targets. In some libraries this is called (x).
 
@@ -73,7 +74,7 @@ In SharpLearning, splitting data into training/test is done using the TrainingTe
  * *RandomTrainingTestIndexSplitter* - Randomly shuffles the data before splitting. Usually used for regression.
  * *StratifiedTrainingTestIndexSplitter* - Ensures that the distribution of unique target values are similar between training and test set. Usually used for classificatin.
 
-Since we want to learn a regression model from the wine quality data set, we will be using the RandomTrainingTestIndexSplitter:
+Since we want to learn a regression model from the wine quality data set, we will be using the RandomTrainingTestIndexSplitter. Here we specify that we are going to use 70% of the data for the training set, which leaves 30% of the data for the test set.
 
 ```c#
 // 30 % of the data is used for the test set. 
@@ -83,3 +84,55 @@ var trainingTestSplit = splitter.SplitSet(observations, targets);
 var trainSet = trainingTestSplit.TrainingSet;
 var testSet = trainingTestSplit.TestSet;
 ```
+
+## Learning a simple model.
+Now that we have read the data and have a training and test set available, we can start by applying a simple machine learning algorithm and measure how well it performs on the test set. 
+
+Before we can evaluate the model, we have to decide how we want to measure the performance of the model. In SharpLearning, there are several different metrics available in the SharpLearning.Metrics project. A standard metric for evaluating a regression model is the [mean square error](https://en.wikipedia.org/wiki/Mean_squared_error). Since we are creating a regression model, this is the metric we are going to use.
+
+The first machine learning algorithm we are going to try will be a RegressionDecisionTreeLaerner with default parameters:
+
+```c#
+// Create the learner and learn the model.
+var learner = new RegressionDecisionTreeLearner();
+var model = learner.Learn(trainSet.Observations, trainSet.Targets);
+
+// predict the training and test set.
+var trainPredictions = model.Predict(trainSet.Observations);
+var testPredictions = model.Predict(testSet.Observations);
+
+// create the metric
+var metric = new MeanSquaredErrorRegressionMetric();
+            
+// measure the error on training and test set.
+var trainError = metric.Error(trainSet.Targets, trainPredictions);
+var testError = metric.Error(testSet.Targets, testPredictions);
+```
+
+We measure the error (mse) on both the training and test set:
+
+| **Algorithm** | **Train Error** | **Test Error** |
+|-----------------|---------------------|------------------|
+| RegressionDecisionTreeLearner(default) | 0.0000 | 0.8415 |
+
+As can bee seen, the training error is zero while the test error is relatively high. This is a sign that our RegressionDecisionTreeLearner might be overfitting the data.
+
+The RegressionDecisionTreeLearner has several hyperparameters for controlling how complex the model can be. One of them is the maximum tree depth. This parameter controls the maximum allowed depth of the decision tree model, and thereby how many interactions between the input features the algorithm is allowed make.
+
+Lets try to reduce the maximum tree depth to 10:
+
+```c#
+learner = new RegressionDecisionTreeLearner(maximumTreeDepth: 10);
+```
+
+We meaure the error again with the new hyperparameters: 
+
+| **Algorithm** | **Train Error** | **Test Error** |
+|-----------------|---------------------|------------------|
+| RegressionDecisionTreeLearner(default) | 0.2681 | 0.6914 |
+
+This made the training error higher, but reduced the test error from 0.8415 to 0.6914. Since our objective is to create a model that generalizes well to new data, this is a step in the right direction.
+
+We could continue to manually tweak the maximum tree depth and see if we could get an even lower test error but a better alternative is to let an optimizer do the work for us.
+
+
