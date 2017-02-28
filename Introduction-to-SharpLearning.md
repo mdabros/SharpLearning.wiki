@@ -266,7 +266,7 @@ Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is
 
 | **Algorithm** | **Train Error** | **Test Error** |
 |-----------------|---------------------|------------------|
-| RegressionRandomForestLearner(Optimizer) | 0.0174 | 0.3905 |
+| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.0174 | 0.3905 |
 
 ## Variable Importance
 RandomForest and GradientBoost both produce complex models consisting of many decision trees. However, it is still possible to get insights from the models using variable importance. Variable importance describe the relative importance of the individual features used in the model. This provides information about which features, from the data set, are most important according to the model.
@@ -301,3 +301,16 @@ Below, the variable importances from the last GradientBoost model can be seen:
 |sulphates|1.94|
 
 According to the model, "volatile acidity", "free sulfur dioxide" and "alcohol" are the most important features.
+
+## Summary
+In this introduction, we have created several machine learning models and utilized an optimizer to further tune the hyperparameters for better performance:
+
+| **Algorithm** | **Train Error** | **Test Error** |
+|-----------------|---------------------|------------------|
+| RegressionDecisionTreeLearner(default) | 0.0000 | 0.8415 |
+| RegressionDecisionTreeLearner(manually tuned) | 0.2681 | 0.6914 |
+| RegressionRandomForestLearner(default) | 0.0518 | 0.4030 |
+| RegressionRandomForestLearner(Optimizer) | 0.0511 | 0.3995 |
+| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.0174 | 0.3905 |
+
+ 
