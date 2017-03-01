@@ -1,5 +1,5 @@
 ## Introduction
-Hyperparameters affect the learning process of a machine learning algorithm. The parameters can be used to adjust how complex the model is allowed to be. Incorrect adjustment of hyperparameters can lead to:
+Hyperparameters affect the learning process of a machine learning algorithm. These parameters can be used to adjust how complex the model is allowed to be. Incorrectly adjusted hyperparameters can lead to:
 
  * *Overfitting* - The model is too complex, this is also known as high variance.
  * *Underfitting* - The model is too simple, this is also known as high bias. 
