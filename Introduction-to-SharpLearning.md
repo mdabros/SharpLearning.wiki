@@ -121,7 +121,7 @@ Below, the variable importances from the last GradientBoost model can be seen:
 |fixed acidity|3.58|
 |sulphates|2.49|
 
-According to the RegressionForestModel we just learned, "alcohol", "density" and "chlorides" are the most important features.
+According to the RegressionForestModel we just learned, "alcohol", "density" and "chlorides" are the most important features when predicting the quality of a white wine.
 
 ## Saving/Loading a model using the static methods
 In SharpLearning, all models have a Save and a Load method. These methods can be used to save/load the models for use in another application.
