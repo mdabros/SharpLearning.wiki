@@ -145,7 +145,7 @@ The static Save/Load methods use xml to store the models.
 ## Saving/Loading a model using a serializer
 In SharpLearning, it is also possible to save the models using one of the serializers provided in SharpLearning.InputOutput.Serialization. Using a serializer enables to choose between xml or binary serialization. It also provides the option of serializing the models to the IPredictorModel<double> interface, which makes replacing model types easier. For instance, if we want to chance from a RandomForestModel to a NeuralNetModel.
 
-Saving/Loading the RegressionForestModel using the GenericXmlDataContractSerializer, here we serialize/deserialize the model as a IPredictorModel<double>:
+Saving/Loading the RegressionForestModel using the GenericXmlDataContractSerializer. Here we serialize/deserialize the model as an IPredictorModel, this enables us to use the same code for serializing/deserializing other model types:
 
 ```c#
 //Save/load model as xml, in the file system use new StreamWriter(filePath);
@@ -158,7 +158,7 @@ var loadedModelXml = xmlSerializer
     .Deserialize<IPredictorModel<double>>(() => new StreamReader(@"C:\randomforest.xml"));
 ```
 
-Saving/Loading the RegressionForestModel using the GenericBinarySerializer, here we serialize/deserialize the model as a IPredictorModel<double>:
+Saving/Loading the RegressionForestModel using the GenericBinarySerializer, Here we serialize/deserialize the model as an IPredictorModel, this enables us to use the same code for serializing/deserializing other model types:
 
 ```c#
 //Save/load model as xml, in the file system use new StreamWriter(filePath);
