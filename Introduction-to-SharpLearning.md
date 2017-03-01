@@ -1,5 +1,5 @@
 ## Introduction
-This guide is an introduction on how to use SharpLearning for learning, evaluating and saving a machine learning model. The examples are made to illustrate how to use SharpLearning. 
+This guide is an introduction on how to use SharpLearning for learning, evaluating and saving a machine learning model. 
 
 This guide will use the [wine quality data set](http://archive.ics.uci.edu/ml/datasets/Wine+Quality), which is also included in SharpLearning.Examples. The dataset can be used for both classification and regression. In this case, we will use the data to create a regression model for scoring the quality of white wine. The full code examples from this guide can be found in [SharpLearning.Examples](https://github.com/mdabros/SharpLearning.Examples/blob/master/src/Guides/IntroductionGuide.cs).
 
