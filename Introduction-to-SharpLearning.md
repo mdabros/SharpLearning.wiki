@@ -105,7 +105,7 @@ var featureNameToIndex = parser.EnumerateRows(c => c != targetName)
 var importances = model.GetVariableImportance(featureNameToIndex);
 ```
 
-Below, the variable importances from the last GradientBoost model can be seen:
+Below, the variable importances from the random forest model can be seen:
 
 |**FeatureName** | **Importance** |
 |-----------------|---------------------|
