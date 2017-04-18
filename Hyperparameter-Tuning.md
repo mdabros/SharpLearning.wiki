@@ -40,7 +40,7 @@ var testError = metric.Error(testSet.Targets, testPredictions);
 
 | **Algorithm** | **Test Error** |
 |-----------------|------------------|
-| RegressionSquareLossGradientBoostLearner(default) | 0.4984 |
+| RegressionSquareLossGradientBoostLearner (default) | 0.4984 |
 
 
 Now that we have our baseline, lets setup the RandomSearchOptimizer to tune the hyperparameters for a better results.
@@ -131,5 +131,5 @@ Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is
 
 | **Algorithm** | **Test Error** |
 |-----------------|---------------------|
-| RegressionSquareLossGradientBoostLearner(default) | 0.4984 |
+| RegressionSquareLossGradientBoostLearner (default) | 0.4984 |
 | RegressionSquareLossGradientBoostLearner (Optimizer) | 0.3905 |
