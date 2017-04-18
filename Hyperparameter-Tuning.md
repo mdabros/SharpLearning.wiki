@@ -111,7 +111,7 @@ Running the optimizer finds the following hyperparameter set:
  * **subSampleRatio**: 0.559
  * **featuresPrSplit**: 10 
 
-After the optimizer has found the best set of hyperparameters, measured on the validation set, we can create a learner using these parameters and learn a new RegressionSquareLossGradientBoostLearner on the the full training set:
+After the optimizer has found the best set of hyperparameters, measured on the validation set, we can create a learner using these parameters and learn a new RegressionGradientBoostModel on the the full training set:
 
 ```c#
 // create the final learner using the best hyperparameters.
