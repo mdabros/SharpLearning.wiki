@@ -27,6 +27,7 @@ After the learner is created, it is used in exactly the same way as all the othe
 ```c#
 // train the neural network model
 var model = learner.Learn(observations, targets);
+
 // Use the model for predicting new observations.
 var predictions = model.Predict(testObservations);
 ```
