@@ -38,6 +38,7 @@ More examples on how to use the neural net learners can be found in [SharpLearni
 
 ## Data layout
 The neural net models and learners expects the input data to have a layout of [Width, Height, Channel, Batch]. Since SharpLearning does not currently support tensors, image data for a neural net must be trainsformed to a matrix layout, where each image becomes a row in the matrix. An example of the layout can be seen below:
+
 ![](https://github.com/mdabros/SharpLearning/blob/master/wiki/images/neural-net-image-layout.png)
 
 This layout generalises to fewer and more channels.
