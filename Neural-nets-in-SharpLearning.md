@@ -37,7 +37,7 @@ There is support for classification and regression using the ClassificationNeura
 More examples on how to use the neural net learners can be found in [SharpLearning.Examples/NeuralNets](https://github.com/mdabros/SharpLearning.Examples/tree/master/src/NeuralNets)
 
 ## Data layout
-The neural net models and learners expects the input data to have a layout of [Width, Height, Channel, Batch]. Since SharpLearning does not currently support tensors, image data for a neural net must be trainsformed to a matrix layout, where each image becomes a row in the matrix. An example of the layout can be seen below:
+The neural net models and learners expects the input data to have a layout of [Width, Height, Channel, Batch]. Since SharpLearning does not currently support tensors, image data for a neural net must be transformed to a matrix layout, where each image becomes a row in the matrix. An example of the layout can be seen below:
 
 ![](https://github.com/mdabros/SharpLearning/blob/master/wiki/images/neural-net-image-layout.png)
 
@@ -51,3 +51,8 @@ new InputLayer(height: 2, width: 2, depth: 3)
 
 ## Math.net numerics for matrix operations
 SharpLearning.Neural uses [Math.net numerics](https://github.com/mathnet/mathnet-numerics) for matrix operations. This makes it possible to use the MKL and OpenBLAS providers for better performance. As default SharpLearning, uses the MKL provider and the nuget package for [SharpLearning.Neural](https://www.nuget.org/packages/SharpLearning.Neural/) will automatically install [Math.Net](https://www.nuget.org/packages/MathNet.Numerics/) and the [MKL provider](https://www.nuget.org/packages/MathNet.Numerics.MKL.Win/). 
+
+## Future work
+* Tensor support in SharpLearning, to make it easier to work with data in the networks. This is currently on-going in the tensor-type branch.
+* GPU support via [managed cuda](https://github.com/kunzmi/managedCuda).
+* Support for tensorflow backend via [TensorFlowSharp](https://github.com/migueldeicaza/TensorFlowSharp)
