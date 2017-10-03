@@ -53,6 +53,6 @@ new InputLayer(height: 2, width: 2, depth: 3)
 SharpLearning.Neural uses [Math.net numerics](https://github.com/mathnet/mathnet-numerics) for matrix operations. This makes it possible to use the MKL and OpenBLAS providers for better performance. As default SharpLearning, uses the MKL provider and the nuget package for [SharpLearning.Neural](https://www.nuget.org/packages/SharpLearning.Neural/) will automatically install [Math.Net](https://www.nuget.org/packages/MathNet.Numerics/) and the [MKL provider](https://www.nuget.org/packages/MathNet.Numerics.MKL.Win/). 
 
 ## Future work
-* Tensor support in SharpLearning, to make it easier to work with data in the networks. This is currently on-going in the tensor-type branch.
-* GPU support via [managed cuda](https://github.com/kunzmi/managedCuda).
+* Support for [CNTK backend](https://github.com/mdabros/SharpLearning/issues/9).
+* Tensor support in SharpLearning, to make it easier to work with data in the networks.
 * Support for tensorflow backend via [TensorFlowSharp](https://github.com/migueldeicaza/TensorFlowSharp)
