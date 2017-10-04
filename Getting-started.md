@@ -1,6 +1,6 @@
-## Installing Visual Studio 2015
+## Installing Visual Studio 2017
 SharpLearning requires visual studio to build and run.
-You can download and install Visual Studio 2015 Community Edition from [here](https://www.microsoft.com/en-us/download/details.aspx?id=48146):
+You can download and install Visual Studio 2017 Community Edition from [here](https://www.visualstudio.com/downloads/):
 
 ## Running the examples from SharpLearning.Examples
 The quickest way of getting started with SharpLearning is to clone the examples repository: [SharpLearning.Examples](https://github.com/mdabros/SharpLearning.Examples).
