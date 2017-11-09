@@ -161,7 +161,7 @@ var loadedModelXml = xmlSerializer
 Saving/Loading the RegressionForestModel using the **GenericBinarySerializer**, Here we serialize/deserialize the model as an IPredictorModel, this enables us to use the same code for serializing/deserializing other model types:
 
 ```c#
-//Save/load model as xml, in the file system use new StreamWriter(filePath);
+//Save/load model as Base64 binary, in the file system use new StreamWriter(filePath);
 var binarySerializer= new GenericBinarySerializer();
             
 binarySerializer.Serialize<IPredictorModel<double>>(model, 
@@ -171,7 +171,7 @@ var loadedModelBinary = binarySerializer
     .Deserialize<IPredictorModel<double>>(() => new StreamReader(@"C:\randomforest.bin"));
 ```
 
-The GenericXmlDataContractSerializer does quicker serialization/deserializtion, however the size of the serialized files will be larger compared to the binarySerializer.
+The GenericXmlDataContractSerializer does quicker serialization/deserialization, however the size of the serialized files will be larger compared to the binarySerializer.
 
 ## Summary
 In this introduction, we learned some of the basic concepts of SharpLearning:
