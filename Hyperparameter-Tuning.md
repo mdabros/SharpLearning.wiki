@@ -51,7 +51,7 @@ The optimizer needs to know the bounds of the hyperparameters we are going to tu
 // Parameter ranges for the optimizer 
 var parameters = new double[][]
 {
-   new double[] { 80, 300 }, // iterations (min: 20, max: 100)
+   new double[] { 80, 300 }, // iterations (min: 80, max: 300)
    new double[] { 0.02, 0.2 }, // learning rate (min: 0.02, max: 0.2)
    new double[] { 8, 15 }, // maximumTreeDepth (min: 8, max: 15)
    new double[] { 0.5, 0.9 }, // subSampleRatio (min: 0.5, max: 0.9)
