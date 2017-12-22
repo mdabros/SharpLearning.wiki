@@ -12,7 +12,7 @@ In SharpLearning, there are several different optimizers in [SharpLearning.Optim
 * RandomSearch
 * ParticleSwarm
 * GlobalizedBoundedNelderMead
-* SequentialModelBased
+* BayesianOptimization
 
 In this guide we are going to use the RandomSearchOptimizer to tune the hyperparameters of a GradientBoostLearner. We are going to use the wine quality data set also used in the [Introduction to SharpLearning](https://github.com/mdabros/SharpLearning/wiki/introduction-to-SharpLearning). The full code examples from this guide can be found in [SharpLearning.Examples](https://github.com/mdabros/SharpLearning.Examples/blob/master/src/Guides/HyperparameterTuningGuide.cs)
 
