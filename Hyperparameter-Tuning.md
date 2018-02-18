@@ -45,19 +45,21 @@ var testError = metric.Error(testSet.Targets, testPredictions);
 
 Now that we have our baseline, lets setup the RandomSearchOptimizer to tune the hyperparameters for a better results.
 
-The optimizer needs to know the bounds of the hyperparameters we are going to tune. The RegressionSquareLossGradientBoostLearner has several hyperparamters:
+The optimizer needs to know the bounds of the hyperparameters we are going to tune. The RegressionSquareLossGradientBoostLearner has several hyperparamters: 
 
 ```c#
 // Parameter ranges for the optimizer 
-var parameters = new double[][]
+var parameters = new ParameterBounds[]
 {
-   new double[] { 80, 300 }, // iterations (min: 80, max: 300)
-   new double[] { 0.02, 0.2 }, // learning rate (min: 0.02, max: 0.2)
-   new double[] { 8, 15 }, // maximumTreeDepth (min: 8, max: 15)
-   new double[] { 0.5, 0.9 }, // subSampleRatio (min: 0.5, max: 0.9)
-   new double[] { 1, numberOfFeatures }, // featuresPrSplit (min: 1, max: numberOfFeatures)
+    new ParameterBounds(min: 80, max: 300, transform: Transform.Linear), // iterations
+    new ParameterBounds(min: 0.02, max:  0.2, transform: Transform.Logarithmic), // learning rate
+    new ParameterBounds(min: 8, max: 15, transform: Transform.Linear), // maximumTreeDepth
+    new ParameterBounds(min: 0.5, max: 0.9, transform: Transform.Logarithmic), // subSampleRatio
+    new ParameterBounds(min: 1, max: numberOfFeatures, transform: Transform.Linear), // featuresPrSplit
 };
 ```
+Notice that the learning rate and sub sample ratio uses Logarithmic transform for sampling new candidate values. This is to ensure a more even distribution across the entire range of values. This transformation will be more relevant as the range of values increase, for instance if the learning rates range was 0.0001 to 1.0. 
+
 For evalauting each set of hyperparameters, using the optimizer, we are going to further split the training data into a validation set and leave our current test set out of the optimization. If we optimize directly on the error of our test set, we risk getting a positive bias on our final error estimate:
 
 ```c#
@@ -105,11 +107,11 @@ var best = result.ParameterSet;
 
 Running the optimizer finds the following hyperparameter set:
 
- * **Trees**: 198
- * **learningRate**: 0.028
- * **maximumTreeDepth**: 12
- * **subSampleRatio**: 0.559
- * **featuresPrSplit**: 10 
+ * **Trees**: 241
+ * **learningRate**: 0.021
+ * **maximumTreeDepth**: 14
+ * **subSampleRatio**: 0.878
+ * **featuresPrSplit**: 4 
 
 After the optimizer has found the best set of hyperparameters, measured on the validation set, we can create a learner using these parameters and learn a new RegressionGradientBoostModel on the the full training set:
 
@@ -127,9 +129,9 @@ var learner = new RegressionSquareLossGradientBoostLearner(
 var model = learner.Learn(trainSet.Observations, trainSet.Targets);
 ```
 
-Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is able to reduce the test error significantly, from 0.4984 to 0.3905:
+Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is able to reduce the test error significantly, from 0.4984 to 0.3843:
 
 | **Algorithm** | **Test Error** |
 |-----------------|---------------------|
 | RegressionSquareLossGradientBoostLearner (default) | 0.4984 |
-| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.3905 |
+| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.3843 |
