@@ -54,7 +54,7 @@ var parameters = new ParameterBounds[]
     new ParameterBounds(min: 80, max: 300, transform: Transform.Linear), // iterations
     new ParameterBounds(min: 0.02, max:  0.2, transform: Transform.Logarithmic), // learning rate
     new ParameterBounds(min: 8, max: 15, transform: Transform.Linear), // maximumTreeDepth
-    new ParameterBounds(min: 0.5, max: 0.9, transform: Transform.Logarithmic), // subSampleRatio
+    new ParameterBounds(min: 0.5, max: 0.9, transform: Transform.Linear), // subSampleRatio
     new ParameterBounds(min: 1, max: numberOfFeatures, transform: Transform.Linear), // featuresPrSplit
 };
 ```
@@ -107,11 +107,11 @@ var best = result.ParameterSet;
 
 Running the optimizer finds the following hyperparameter set:
 
- * **Trees**: 241
- * **learningRate**: 0.021
+ * **Trees**: 277
+ * **learningRate**: 0.035
  * **maximumTreeDepth**: 14
- * **subSampleRatio**: 0.878
- * **featuresPrSplit**: 4 
+ * **subSampleRatio**: 0.838
+ * **featuresPrSplit**: 3 
 
 After the optimizer has found the best set of hyperparameters, measured on the validation set, we can create a learner using these parameters and learn a new RegressionGradientBoostModel on the the full training set:
 
@@ -129,9 +129,9 @@ var learner = new RegressionSquareLossGradientBoostLearner(
 var model = learner.Learn(trainSet.Observations, trainSet.Targets);
 ```
 
-Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is able to reduce the test error significantly, from 0.4984 to 0.3843:
+Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is able to reduce the test error significantly, from 0.4984 to 0.3928:
 
 | **Algorithm** | **Test Error** |
 |-----------------|---------------------|
 | RegressionSquareLossGradientBoostLearner (default) | 0.4984 |
-| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.3843 |
+| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.3928 |
