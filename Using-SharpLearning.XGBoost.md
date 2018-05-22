@@ -33,6 +33,7 @@ Since the model from XGBoost, `RegressionXGBoostModel` or `ClassificationXGBoost
 
 ```csharp
 var learner = new RegressionXGBoostLearner();
+
 // Saves XGBoost model.
 using (var model = learner.Learn(observations, targets))
 {
