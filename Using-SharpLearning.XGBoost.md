@@ -1,3 +1,6 @@
+## 64 bit only
+SharpLearning.XGBoost is a x64 project only. So when using the XGBoost model and learners in a project, make sure that the project is also compiled for x64. If not, it will most likely result in a [BadImageFormatException](https://msdn.microsoft.com/en-us/library/system.badimageformatexception(v=vs.110).aspx).
+
 ## Native dependency and disposable models
 SharpLearning.XGBoost depends on the native gradient boosting library [xgboost](https://github.com/dmlc/xgboost).
 This means that the models produced by the learners in SharpLearning.XGBoost has a native dependency and implements 
@@ -64,5 +67,6 @@ using (var model = learner.Learn(observations, targets))
     var predictions = model.Predict(observations);
 }
 ```
+
 ## Future work
 In the future, it might be possible to convert models from SharpLearning.XGBoost to models from SharpLearning.GradientBoost, to add support for the general serialization methods, and to avoid native dependencies when using the models. But this is currently not possible.
