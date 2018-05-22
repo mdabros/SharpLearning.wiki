@@ -29,5 +29,29 @@ public void Dispose()
 ```
 
 ## Saving and loading models
+Since the model from XGBoost, `RegressionXGBoostModel` or `ClassificationXGBoostModel`, rely on the native implementation, the regular serialization methods (`GenericBinarySerializer` and `GenericXmlDataContractSerializer) does not work with the XGBoost models. Therefore the only way to save an XGBoost model is by calling the `Save` method directly on the model. The save method takes as argument the filepath of the model to save:
+
+```csharp
+var learner = new RegressionXGBoostLearner();
+// Saves XGBoost model.
+using (var model = learner.Learn(observations, targets))
+{
+    model.Save("C:\model.xgb");
+}
+```
+
+Likewise the model is loaded by using the static `Load` method directly on the model class, for instance:
+
+```csharp
+// Loads XGBoost model.
+using (var loadedModel = RegressionXGBoostModel.Load("model.xgb"))
+{
+    var predictions = loadedModel.Predict(observations);
+}
+```
 
 ## Training with GPU
+
+
+## Future work
+In the future, it might be possible to convert models from SharpLearning.XGBoost to models from SharpLearning.GradientBoost, to add support for the general serialization methods, and to avoid native dependencies when using the models. But this is currently not possible 
