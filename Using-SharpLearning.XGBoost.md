@@ -29,7 +29,7 @@ public void Dispose()
 ```
 
 ## Saving and loading models
-Since the model from XGBoost, `RegressionXGBoostModel` or `ClassificationXGBoostModel`, rely on the native implementation, the regular serialization methods (`GenericBinarySerializer` and `GenericXmlDataContractSerializer) does not work with the XGBoost models. Therefore the only way to save an XGBoost model is by calling the `Save` method directly on the model. The save method takes as argument the filepath of the model to save:
+Since the model from XGBoost, `RegressionXGBoostModel` or `ClassificationXGBoostModel`, rely on the native implementation, the regular serialization methods (`GenericBinarySerializer` and `GenericXmlDataContractSerializer`) does not work with the XGBoost models. Therefore the only way to save an XGBoost model is by calling the `Save` method directly on the model. The save method takes as argument the filepath of the model to save:
 
 ```csharp
 var learner = new RegressionXGBoostLearner();
@@ -44,14 +44,24 @@ Likewise the model is loaded by using the static `Load` method directly on the m
 
 ```csharp
 // Loads XGBoost model.
-using (var loadedModel = RegressionXGBoostModel.Load("model.xgb"))
+using (var loadedModel = RegressionXGBoostModel.Load("C:\model.xgb"))
 {
     var predictions = loadedModel.Predict(observations);
 }
 ```
 
 ## Training with GPU
+In order to use the XGBoost learners, `RegressionXGBoostLearner` and `ClassificationXGBoostLearner`, with GPU support it is required to install CUDA. The guide to install CUDA on windows can be found here: [CUDA installation guide for Windows](https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/index.html)
 
+After CUDA is installed, it is possible to use the GPU version of the `TreeMethods`. For instance:
 
+```csharp
+var learner = new RegressionXGBoostLearner(treeMethod: TreeMethod.GPUExact);
+
+using (var model = learner.Learn(observations, targets))
+{
+    var predictions = model.Predict(observations);
+}
+```
 ## Future work
-In the future, it might be possible to convert models from SharpLearning.XGBoost to models from SharpLearning.GradientBoost, to add support for the general serialization methods, and to avoid native dependencies when using the models. But this is currently not possible 
+In the future, it might be possible to convert models from SharpLearning.XGBoost to models from SharpLearning.GradientBoost, to add support for the general serialization methods, and to avoid native dependencies when using the models. But this is currently not possible.
