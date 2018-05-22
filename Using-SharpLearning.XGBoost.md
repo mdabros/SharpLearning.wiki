@@ -1,5 +1,5 @@
 ## 64 bit only
-SharpLearning.XGBoost is a x64 project only. So when using the XGBoost models and learners in a project, make sure that the project is also compiled for x64. If not, it will most likely result in a [BadImageFormatException](https://msdn.microsoft.com/en-us/library/system.badimageformatexception(v=vs.110).aspx).
+SharpLearning.XGBoost is a x64 project only. So when using the XGBoost models and learners in a project, make sure that the project is also compiled for x64. If not, it will result in a [BadImageFormatException](https://msdn.microsoft.com/en-us/library/system.badimageformatexception(v=vs.110).aspx).
 
 ## Native dependency and disposable models
 SharpLearning.XGBoost depends on the native gradient boosting library [xgboost](https://github.com/dmlc/xgboost).
