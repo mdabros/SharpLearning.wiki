@@ -4,7 +4,7 @@ SharpLearning.XGBoost is a x64 project only. So when using the XGBoost models an
 ## Native dependency and disposable models
 SharpLearning.XGBoost depends on the native gradient boosting library [xgboost](https://github.com/dmlc/xgboost).
 This means that the models produced by the learners in SharpLearning.XGBoost has a native dependency and implements 
-the `IDisposable` interface. So when using an XGBoost model, `RegressionXGBoostModel` or `ClassificationXGBoostModel`, make sure to call the `Dispose` or place the model in a using statement like shown below:
+the `IDisposable` interface. So when using an XGBoost model, `RegressionXGBoostModel` or `ClassificationXGBoostModel`, make sure to call the `Dispose` method or place the model in a using statement like shown below:
 
 ```csharp
 var learner = new RegressionXGBoostLearner();
