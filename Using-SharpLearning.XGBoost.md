@@ -69,4 +69,11 @@ using (var model = learner.Learn(observations, targets))
 ```
 
 ## Future work
-In the future, it might be possible to convert models from SharpLearning.XGBoost to models from SharpLearning.GradientBoost, to add support for the general serialization methods, and to avoid native dependencies when using the models. But this is currently not possible.
+ - Add conversion support from SharpLearning.XGBoost models to SharpLearning.GradientBoost models.
+   - This will add support for the general serialization methods.
+   - This will avoid native dependencies when using the models.
+ - Add x86/x64 support.
+   - This requires that a x86 build of the native xgboost dll is added to the [PicNet.XGBoost](https://www.nuget.org/packages/PicNet.XGBoost/) package. There is an issue on this already: https://github.com/PicNet/XGBoost.Net/issues/1.
+
+
+
