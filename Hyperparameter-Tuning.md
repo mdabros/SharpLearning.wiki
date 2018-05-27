@@ -67,7 +67,9 @@ var parameters = new ParameterBounds[]
         transform: Transform.Linear, parameterType: ParameterType.Discrete), // featuresPrSplit
 };
 ```
-Notice that the learning rate uses a Logarithmic transform for sampling new candidate values. This is to ensure a more even distribution across the entire range of values, since there is a large difference between the minimum 0.02 and maximum 0.2 when looking at the values on a numerical scale. 
+Notice that the learning rate uses a Logarithmic transform for sampling new candidate values. This is to ensure a more even distribution across the entire range of values, since there is a large difference between the minimum 0.02 and maximum 0.2 when looking at the values on a numerical scale.
+
+Each `ParameterBounds` is also assigned a `ParameterType`, which tells the sampler used by the optimizer, that the parameter should be sampled from a discrete or continous range.
 
 For evalauting each set of hyperparameters, using the optimizer, we are going to further split the training data into a validation set and leave our current test set out of the optimization. If we optimize directly on the error of our test set, we risk getting a positive bias on our final error estimate:
 
