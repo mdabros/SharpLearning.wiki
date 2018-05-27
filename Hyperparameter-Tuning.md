@@ -138,7 +138,7 @@ var learner = new RegressionSquareLossGradientBoostLearner(
 var model = learner.Learn(trainSet.Observations, trainSet.Targets);
 ```
 
-Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is able to reduce the test error significantly, from 0.4984 to 0.3928:
+Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is able to reduce the test error significantly, from 0.4984 to 0.3852:
 
 | **Algorithm** | **Test Error** |
 |-----------------|---------------------|
