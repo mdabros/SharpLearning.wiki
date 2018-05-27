@@ -51,11 +51,20 @@ The optimizer needs to know the bounds of the hyperparameters we are going to tu
 // Parameter ranges for the optimizer 
 var parameters = new ParameterBounds[]
 {
-    new ParameterBounds(min: 80, max: 300, transform: Transform.Linear), // iterations
-    new ParameterBounds(min: 0.02, max:  0.2, transform: Transform.Logarithmic), // learning rate
-    new ParameterBounds(min: 8, max: 15, transform: Transform.Linear), // maximumTreeDepth
-    new ParameterBounds(min: 0.5, max: 0.9, transform: Transform.Linear), // subSampleRatio
-    new ParameterBounds(min: 1, max: numberOfFeatures, transform: Transform.Linear), // featuresPrSplit
+    new ParameterBounds(min: 80, max: 300, 
+        transform: Transform.Linear, parameterType: ParameterType.Discrete), // iterations
+
+    new ParameterBounds(min: 0.02, max:  0.2, 
+        transform: Transform.Logarithmic, parameterType: ParameterType.Continuous), // learning rate
+
+    new ParameterBounds(min: 8, max: 15, 
+        transform: Transform.Linear, parameterType: ParameterType.Discrete), // maximumTreeDepth
+
+    new ParameterBounds(min: 0.5, max: 0.9, 
+        transform: Transform.Linear, parameterType: ParameterType.Continuous), // subSampleRatio
+
+    new ParameterBounds(min: 1, max: numberOfFeatures, 
+        transform: Transform.Linear, parameterType: ParameterType.Discrete), // featuresPrSplit
 };
 ```
 Notice that the learning rate uses a Logarithmic transform for sampling new candidate values. This is to ensure a more even distribution across the entire range of values, since there is a large difference between the minimum 0.02 and maximum 0.2 when looking at the values on a numerical scale. 
@@ -134,4 +143,4 @@ Using the found hyperparameters, the RegressionSquareLossGradientBoostLearner is
 | **Algorithm** | **Test Error** |
 |-----------------|---------------------|
 | RegressionSquareLossGradientBoostLearner (default) | 0.4984 |
-| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.3928 |
+| RegressionSquareLossGradientBoostLearner (Optimizer) | 0.3852 |
