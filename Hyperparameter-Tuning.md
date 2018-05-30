@@ -120,9 +120,9 @@ Running the optimizer finds the following hyperparameter set:
 
  * **Trees**: 277
  * **learningRate**: 0.035
- * **maximumTreeDepth**: 14
+ * **maximumTreeDepth**: 15
  * **subSampleRatio**: 0.838
- * **featuresPrSplit**: 3 
+ * **featuresPrSplit**: 4 
 
 After the optimizer has found the best set of hyperparameters, measured on the validation set, we can create a learner using these parameters and learn a new RegressionGradientBoostModel on the the full training set:
 
